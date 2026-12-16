@@ -1,6 +1,4 @@
 -- Base de données pour P Record International
-CREATE DATABASE IF NOT EXISTS precord_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE precord_db;
 
 -- Table des artistes
 CREATE TABLE IF NOT EXISTS artists (
