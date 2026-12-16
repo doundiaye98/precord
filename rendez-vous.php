@@ -16,6 +16,8 @@ $serviceTypes = [
     'prise_son' => '🎬 Prise de son professionnelle',
     'videos_promotionnelles' => '🎬 Vidéos promotionnelles (artistes, entreprises, marques)',
     'contenus_video_reseaux' => '🎬 Création de contenus vidéo pour réseaux sociaux',
+    'production_cinematographique' => '🎬 Production cinématographique et films',
+    'streaming_multicameras' => '🎥 Streaming multicaméras et diffusion en direct',
     
     // Production musicale
     'enregistrement_studio' => '🎵 Enregistrement studio',
@@ -40,10 +42,16 @@ $serviceTypes = [
     'covers_reseaux' => '🎨 Covers réseaux sociaux',
     'flyers_affiches' => '🎨 Flyers, affiches, bannières publicitaires',
     'branding' => '🎨 Branding & image de marque',
+    'communication_promotion' => '📣 Communication, promotion et supports imprimés',
+    'communication_institutionnelle' => '📣 Communication institutionnelle',
     
     // Événementiel
     'couverture_evenementielle' => '🎉 Couverture événementielle complète',
     'photos_videos_evenements' => '🎉 Photos et vidéos d\'événements',
+    'photographie_professionnelle' => '📷 Photographie professionnelle, portraits et reportages',
+    'sonorisation_evenementielle' => '🔊 Sonorisation et régie technique événementielle',
+    'logistique_evenementielle' => '🎉 Logistique et coordination événementielle',
+    'prestataires_evenementiels' => '🤝 Mise en relation avec des prestataires événementiels',
     'aftermovies' => '🎉 Aftermovies professionnels',
     'captation_concerts' => '🎉 Captation de concerts et showcases',
     'evenements_prives' => '🎉 Mariages, anniversaires, événements privés et professionnels',

@@ -220,6 +220,67 @@ $upcomingEvents = getUpcomingEvents(3);
                         <li><i class="fas fa-check-circle"></i><span>Mariages, anniversaires, événements privés et professionnels</span></li>
                     </ul>
                 </div>
+
+                <!-- Services complémentaires présentés dans le dossier de presse -->
+                <div class="service-card">
+                    <div class="service-card-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <h3>Production cinématographique</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i><span>Accompagnement de projets de création visuelle et cinématographique</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Conception et réalisation de films et formats narratifs</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Suivi de la préparation à la post-production</span></li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-card-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Photographie professionnelle</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i><span>Prises de vue d'événements et de temps forts</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Portraits professionnels et reportages</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Photographie pour entreprises et institutions</span></li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-card-icon">
+                        <i class="fas fa-volume-high"></i>
+                    </div>
+                    <h3>Sonorisation & streaming multicaméras</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i><span>Solutions sonores adaptées au format de l'événement</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Régie et diffusion en direct avec plusieurs caméras</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Couverture audiovisuelle dynamique pour votre public</span></li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-card-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Logistique événementielle</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i><span>Appui à la préparation et à la coordination logistique</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Coordination des prestataires et des besoins de production</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Mise en relation selon le projet : artistes, hôtesses, sécurité et traiteurs</span></li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-card-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>Communication & promotion</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i><span>Création de flyers, affiches et supports de promotion</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Contenus pour renforcer la visibilité de votre projet</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Communication institutionnelle pour présenter vos actions</span></li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>
