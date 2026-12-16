@@ -1,9 +1,9 @@
 <?php
 // Configuration de la base de données
 define('DB_HOST', 'localhost');
-define('DB_NAME', 'precord_db');
-define('DB_USER', 'root');
-define('DB_PASS', 'root');
+define('DB_NAME', 'u482771854_Precord');
+define('DB_USER', 'u482771854_precord');
+define('DB_PASS', 'Papis2027');
 
 // Configuration du site
 define('SITE_NAME', 'P Record International');
