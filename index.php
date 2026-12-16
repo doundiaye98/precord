@@ -17,7 +17,7 @@ $upcomingEvents = getUpcomingEvents(3);
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css?v=slider4">
+    <link rel="stylesheet" href="css/styles.css?v=logo-fallback-1">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
 </head>
 <body class="home-page">
@@ -26,7 +26,7 @@ $upcomingEvents = getUpcomingEvents(3);
         <div class="container">
             <div class="nav-wrapper">
                 <a href="index.php" class="logo">
-                    <img src="image/logo.png" alt="P Record Logo">
+                    <img src="image/logo.png" alt="P Record Logo" onerror="this.hidden=true">
                     <span class="logo-text">P Record International</span>
                 </a>
                 <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
@@ -473,7 +473,7 @@ $upcomingEvents = getUpcomingEvents(3);
             <div class="footer-content">
                 <div class="footer-section">
                     <div class="footer-logo">
-                        <img src="image/logo.png" alt="P Record Logo">
+                        <img src="image/logo.png" alt="P Record Logo" onerror="this.hidden=true">
                         <span>P Record International</span>
                     </div>
                     <p class="footer-description">Structure spécialisée dans l'audiovisuel, la production musicale, la création digitale et l'événementiel.</p>

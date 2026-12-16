@@ -229,6 +229,8 @@ body.has-video-bg .site-video-overlay {
 
 .logo-text {
     color: var(--text-primary);
+    font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+    white-space: nowrap;
 }
 
 .nav-menu {
@@ -1052,6 +1054,10 @@ section {
 .footer-logo img {
     height: 40px;
     width: auto;
+}
+
+.footer-logo span {
+    white-space: nowrap;
 }
 
 .footer-description {

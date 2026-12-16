@@ -171,7 +171,7 @@ $teamMembers = getAllTeamMembers();
         <div class="container">
             <div class="nav-wrapper">
                 <a href="index.php" class="logo">
-                    <img src="image/logo.png" alt="P Record Logo">
+                    <img src="image/logo.png" alt="P Record Logo" onerror="this.hidden=true">
                     <span class="logo-text">P Record International</span>
                 </a>
                 <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">

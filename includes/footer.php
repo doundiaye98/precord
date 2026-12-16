@@ -4,7 +4,7 @@
         <div class="footer-content">
             <div class="footer-section">
                 <div class="footer-logo">
-                    <img src="image/logo.png" alt="P Record Logo">
+                    <img src="image/logo.png" alt="P Record Logo" onerror="this.hidden=true">
                     <span>P Record International</span>
                 </div>
                 <p class="footer-description">Label de production musicale international dédié à l'excellence artistique.</p>
