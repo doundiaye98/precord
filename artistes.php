@@ -112,6 +112,7 @@ $teamMembers = getAllTeamMembers();
             line-height: 1.6;
             margin-bottom: 1.5rem;
             min-height: 60px;
+            white-space: pre-line;
         }
         .team-social {
             display: flex;

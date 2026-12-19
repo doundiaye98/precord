@@ -98,3 +98,20 @@ CREATE TABLE IF NOT EXISTS appointments (
 INSERT IGNORE INTO admins (username, email, password) VALUES 
 ('admin', 'admin@precord.com', '$2y$10$LGR5FkutEkteppBC1DHhfeeL4VwtOT95oA6JboaifQqkhWvwhcqZy');
 
+-- Profil fondateur / PDG
+INSERT INTO team_members
+    (name, role, bio, image, display_order)
+VALUES
+    (
+        'Papi Medoune Ndiaye',
+        'PDG & Réalisateur Audiovisuel',
+        'Réalisateur, caméraman et photographe professionnel spécialisé dans les films institutionnels, les documentaires, ainsi que la couverture vidéo et photo d’événements.\n\nP-J Events — Indépendant : décembre 2020 à aujourd’hui.\nP Record International — PDG : février 2023 à aujourd’hui.\nArt bi management — Chef d’équipe : février 2006 à octobre 2018.',
+        'papi-medoune-ndiaye.jpeg',
+        1
+    )
+ON DUPLICATE KEY UPDATE
+    role = VALUES(role),
+    bio = VALUES(bio),
+    image = VALUES(image),
+    display_order = VALUES(display_order);
+
