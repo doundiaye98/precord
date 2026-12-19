@@ -3,6 +3,20 @@ require_once 'config.php';
 require_once 'includes/functions.php';
 
 $teamMembers = getAllTeamMembers();
+if (empty($teamMembers)) {
+    $teamMembers = [[
+        'name' => 'Papi Medoune Ndiaye',
+        'role' => 'PDG & Réalisateur Audiovisuel',
+        'bio' => "Réalisateur, caméraman et photographe professionnel spécialisé dans les films institutionnels, les documentaires, ainsi que la couverture vidéo et photo d’événements.\n\nP-J Events — Indépendant : décembre 2020 à aujourd’hui.\nP Record International — PDG : février 2023 à aujourd’hui.\nArt bi management — Chef d’équipe : février 2006 à octobre 2018.",
+        'image' => 'image/WhatsApp Image 2026-12-13 at 15.19.55.jpeg',
+        'email' => null,
+        'phone' => null,
+        'social_facebook' => null,
+        'social_twitter' => null,
+        'social_instagram' => null,
+        'social_linkedin' => null,
+    ]];
+}
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -209,7 +223,8 @@ $teamMembers = getAllTeamMembers();
                         <div class="team-card">
                             <div class="team-image">
                                 <?php if ($member['image']): ?>
-                                    <img src="uploads/<?php echo htmlspecialchars($member['image']); ?>" alt="<?php echo htmlspecialchars($member['name']); ?>">
+                                    <?php $teamImage = str_starts_with($member['image'], 'image/') ? $member['image'] : 'uploads/' . $member['image']; ?>
+                                    <img src="<?php echo htmlspecialchars($teamImage); ?>" alt="<?php echo htmlspecialchars($member['name']); ?>">
                                 <?php else: ?>
                                     <div class="team-placeholder">
                                         <i class="fas fa-user"></i>

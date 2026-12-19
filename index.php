@@ -4,6 +4,14 @@ require_once 'includes/functions.php';
 
 // Récupérer les données
 $featuredTeam = getFeaturedTeamMembers(3);
+if (empty($featuredTeam)) {
+    $featuredTeam = [[
+        'name' => 'Papi Medoune Ndiaye',
+        'role' => 'PDG & Réalisateur Audiovisuel',
+        'bio' => 'Réalisateur, caméraman, photographe professionnel et spécialiste des films institutionnels, documentaires et couvertures événementielles.',
+        'image' => 'image/WhatsApp Image 2026-12-13 at 15.19.55.jpeg',
+    ]];
+}
 $recentProductions = getRecentProductions(4);
 $upcomingEvents = getUpcomingEvents(3);
 ?>
@@ -396,7 +404,8 @@ $upcomingEvents = getUpcomingEvents(3);
                         <div class="artist-card">
                             <div class="artist-image">
                                 <?php if ($member['image']): ?>
-                                    <img src="uploads/<?php echo htmlspecialchars($member['image']); ?>" alt="<?php echo htmlspecialchars($member['name']); ?>">
+                                    <?php $teamImage = str_starts_with($member['image'], 'image/') ? $member['image'] : 'uploads/' . $member['image']; ?>
+                                    <img src="<?php echo htmlspecialchars($teamImage); ?>" alt="<?php echo htmlspecialchars($member['name']); ?>">
                                 <?php else: ?>
                                     <div class="artist-placeholder">
                                         <i class="fas fa-user"></i>
