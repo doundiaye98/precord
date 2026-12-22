@@ -49,6 +49,7 @@ $upcomingEvents = getUpcomingEvents(3);
                     <li><a href="evenements.php">Événements</a></li>
                     <li><a href="rendez-vous.php">Rendez-vous</a></li>
                     <li><a href="contact.php">Contact</a></li>
+                    <li><a href="#realisations">Réalisations</a></li>
                 </ul>
             </div>
         </div>
@@ -577,6 +578,91 @@ $upcomingEvents = getUpcomingEvents(3);
                     </div>
                 </article>
             </div>
+        </div>
+    </section>
+
+    <!-- Nos Réalisations -->
+    <section class="realisations-section" id="realisations">
+        <div class="container">
+            <div class="section-header realisations-header">
+                <span class="realisations-tag">Références & expériences</span>
+                <h2 class="section-title">Nos Réalisations</h2>
+                <p class="section-subtitle">Des projets créatifs menés auprès d'institutions, d'entreprises, d'artistes et d'événements internationaux</p>
+            </div>
+
+            <div class="realisations-grid">
+                <article class="realisation-card">
+                    <span class="realisation-number">01</span>
+                    <div class="realisation-icon"><i class="fas fa-landmark"></i></div>
+                    <h3>Ambassade du Sénégal</h3>
+                    <p>France</p>
+                </article>
+
+                <article class="realisation-card">
+                    <span class="realisation-number">02</span>
+                    <div class="realisation-icon"><i class="fas fa-building"></i></div>
+                    <h3>Groupe Alpha ISI</h3>
+                    <p>France · Sénégal · Côte d'Ivoire</p>
+                </article>
+
+                <article class="realisation-card">
+                    <span class="realisation-number">03</span>
+                    <div class="realisation-icon"><i class="fas fa-calendar-days"></i></div>
+                    <h3>Salon annuel MeetSénégal</h3>
+                    <p>Paris · Toulouse</p>
+                </article>
+
+                <article class="realisation-card">
+                    <span class="realisation-number">04</span>
+                    <div class="realisation-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>1re édition du Forum PRICE 2026</h3>
+                    <p>Paris · Promotion des Investissements et de la Compétitivité Économique</p>
+                </article>
+
+                <article class="realisation-card">
+                    <span class="realisation-number">05</span>
+                    <div class="realisation-icon"><i class="fas fa-music"></i></div>
+                    <h3>Festival international de Blois — FIGAS</h3>
+                    <p>Production & couverture audiovisuelle</p>
+                </article>
+
+                <article class="realisation-card">
+                    <span class="realisation-number">06</span>
+                    <div class="realisation-icon"><i class="fas fa-screwdriver-wrench"></i></div>
+                    <h3>Groupe Menuiserie Taquet Cloisons</h3>
+                    <p>France</p>
+                </article>
+
+                <article class="realisation-card">
+                    <span class="realisation-number">07</span>
+                    <div class="realisation-icon"><i class="fas fa-microphone-lines"></i></div>
+                    <h3>Concert de Wally Seck</h3>
+                    <p>Adidas Arena de Paris</p>
+                </article>
+
+                <article class="realisation-card">
+                    <span class="realisation-number">08</span>
+                    <div class="realisation-icon"><i class="fas fa-microphone-lines"></i></div>
+                    <h3>Concert de Sidy Diop</h3>
+                    <p>Zénith de Paris</p>
+                </article>
+
+                <article class="realisation-card">
+                    <span class="realisation-number">09</span>
+                    <div class="realisation-icon"><i class="fas fa-globe-europe"></i></div>
+                    <h3>Festival international « Over the Border »</h3>
+                    <p>Allemagne</p>
+                </article>
+
+                <article class="realisation-card">
+                    <span class="realisation-number">10</span>
+                    <div class="realisation-icon"><i class="fas fa-earth-africa"></i></div>
+                    <h3>Dellu Saraba</h3>
+                    <p>Culture Sénégalaise dans le monde · Sénégal · Paris · New York</p>
+                </article>
+            </div>
+
+            <p class="realisations-note"><i class="fas fa-circle-info"></i> Les détails de mission, dates et crédits précis restent à confirmer avant diffusion officielle.</p>
         </div>
     </section>
 
