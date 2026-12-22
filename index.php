@@ -537,6 +537,49 @@ $upcomingEvents = getUpcomingEvents(3);
         </div>
     </section>
 
+    <!-- Distinctions & Récompenses -->
+    <section class="distinctions-section" id="distinctions">
+        <div class="container">
+            <div class="section-header distinctions-header">
+                <span class="distinctions-tag">Excellence & reconnaissance</span>
+                <h2 class="section-title">Nos Distinctions & Récompenses</h2>
+                <p class="section-subtitle">Trois reconnaissances qui témoignent de notre savoir-faire</p>
+            </div>
+
+            <div class="distinctions-grid">
+                <article class="distinction-card">
+                    <div class="distinction-visual">
+                        <img src="image/trophee_2025_meilleur_realisateur.png" alt="Trophée 2025 - Meilleur Réalisateur de la Diaspora">
+                    </div>
+                    <div class="distinction-content">
+                        <span class="distinction-year">2025</span>
+                        <h3>Meilleur Réalisateur<br>de la Diaspora</h3>
+                    </div>
+                </article>
+
+                <article class="distinction-card">
+                    <div class="distinction-visual">
+                        <img src="image/trophee_2026_prix_leader.png" alt="Trophée 2026 - Prix Leader Production Events">
+                    </div>
+                    <div class="distinction-content">
+                        <span class="distinction-year">2026</span>
+                        <h3>Prix Leader<br>Production Events</h3>
+                    </div>
+                </article>
+
+                <article class="distinction-card">
+                    <div class="distinction-visual">
+                        <img src="image/trophee_2025_zozo_events.png" alt="Trophée 2025 - Zozo Events 3e édition">
+                    </div>
+                    <div class="distinction-content">
+                        <span class="distinction-year">2025</span>
+                        <h3>Zozo Events<br>3e Édition</h3>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
