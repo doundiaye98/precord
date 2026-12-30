@@ -9,7 +9,7 @@ if (empty($featuredTeam)) {
         'name' => 'Papi Medoune Ndiaye',
         'role' => 'PDG & Réalisateur Audiovisuel',
         'bio' => 'Réalisateur, caméraman, photographe professionnel et spécialiste des films institutionnels, documentaires et couvertures événementielles.',
-        'image' => 'image/WhatsApp Image 2026-12-13 at 15.19.55.jpeg',
+        'image' => 'image/WhatsApp Image 2026-12-13 at 15.19.55 (4).jpeg',
     ]];
 }
 $recentProductions = getRecentProductions(4);
@@ -391,6 +391,70 @@ $upcomingEvents = getUpcomingEvents(3);
         </div>
     </section>
 
+    <section class="partners-section" id="partenaires">
+        <div class="container">
+            <div class="partners-heading">
+                <span class="partners-eyebrow">Ensemble, plus loin</span>
+                <h2 class="section-title">Nos partenaires</h2>
+                <p class="section-subtitle">Les organisations qui nous accompagnent dans nos projets</p>
+            </div>
+            <div class="partners-grid">
+                <figure class="partner-card">
+                    <div class="partner-logo"><img src="image/unesco.jpg" alt="" loading="lazy"></div>
+                    <figcaption>Ambassade de l'UNESCO Sénégal en France</figcaption>
+                </figure>
+                <figure class="partner-card">
+                    <div class="partner-logo"><img src="image/AMBASSADE DU SENEGAL EN FRANCE.jpg" alt="" loading="lazy"></div>
+                    <figcaption>Ambassade du Sénégal en France</figcaption>
+                </figure>
+                <figure class="partner-card">
+                    <div class="partner-logo partner-logo--dark"><img src="image/ART BI MANAGEMENT.jpg" alt="" loading="lazy"></div>
+                    <figcaption>Art Bi Management <span>Entreprise culturelle</span></figcaption>
+                </figure>
+                <figure class="partner-card">
+                    <div class="partner-logo"><img src="image/AFRIK CONSULT.jpg" alt="" loading="lazy"></div>
+                    <figcaption>Afrik'Consult</figcaption>
+                </figure>
+                <figure class="partner-card">
+                    <div class="partner-logo"><img src="image/ALBOURAKH.jpg" alt="" loading="lazy"></div>
+                    <figcaption>Albourakh TV Events</figcaption>
+                </figure>
+                <figure class="partner-card">
+                    <div class="partner-logo"><img src="image/ALLIANCE.jpg" alt="" loading="lazy"></div>
+                    <figcaption>Alliance Paris-Dakar International</figcaption>
+                </figure>
+                <figure class="partner-card">
+                    <div class="partner-logo"><img src="image/BLUID AFRICA.jpg" alt="" loading="lazy"></div>
+                    <figcaption>Build Africa</figcaption>
+                </figure>
+                <figure class="partner-card">
+                    <div class="partner-logo"><img src="image/FIGAS.jpg" alt="" loading="lazy"></div>
+                    <figcaption>FIGAS</figcaption>
+                </figure>
+                <figure class="partner-card">
+                    <div class="partner-logo"><img src="image/FITDS.jpg" alt="" loading="lazy"></div>
+                    <figcaption>FITDS</figcaption>
+                </figure>
+                <figure class="partner-card">
+                    <div class="partner-logo"><img src="image/GROUPE TAQUET.jpg" alt="" loading="lazy"></div>
+                    <figcaption>Groupe Taquet</figcaption>
+                </figure>
+                <figure class="partner-card">
+                    <div class="partner-logo"><img src="image/LE FALLILOU.jpg" alt="" loading="lazy"></div>
+                    <figcaption>Le Falilou Traiteur</figcaption>
+                </figure>
+                <figure class="partner-card">
+                    <div class="partner-logo"><img src="image/MHG.jpg" alt="" loading="lazy"></div>
+                    <figcaption>Marie Hair Genève</figcaption>
+                </figure>
+                <figure class="partner-card">
+                    <div class="partner-logo"><img src="image/PATAKA.jpg" alt="" loading="lazy"></div>
+                    <figcaption>Pataka</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
     <!-- Featured Artists Section -->
     <section class="artists-section" id="artists">
         <div class="container">
@@ -406,7 +470,7 @@ $upcomingEvents = getUpcomingEvents(3);
                             <div class="artist-image">
                                 <?php if ($member['image']): ?>
                                     <?php $teamImage = str_starts_with($member['image'], 'image/') ? $member['image'] : 'uploads/' . $member['image']; ?>
-                                    <img src="<?php echo htmlspecialchars($teamImage); ?>" alt="<?php echo htmlspecialchars($member['name']); ?>">
+                                    <img src="<?php echo htmlspecialchars($teamImage); ?>" alt="<?php echo htmlspecialchars($member['name']); ?>"<?php if ($member['name'] === 'Papi Medoune Ndiaye') echo ' class="pdg-portrait"'; ?>>
                                 <?php else: ?>
                                     <div class="artist-placeholder">
                                         <i class="fas fa-user"></i>
@@ -679,8 +743,10 @@ $upcomingEvents = getUpcomingEvents(3);
                     <div class="social-links">
                         <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                         <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.instagram.com/p_record_international_/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@p.record.international" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://wa.me/33758935554" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://youtube.com/@precordinternationaltv?si=5MIJLF6a4N13RNnW" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                         <a href="#" aria-label="Spotify"><i class="fab fa-spotify"></i></a>
                     </div>
                 </div>
@@ -707,8 +773,8 @@ $upcomingEvents = getUpcomingEvents(3);
                 <div class="footer-section">
                     <h3 class="footer-title">Contact</h3>
                     <ul class="footer-contact">
-                        <li><i class="fas fa-envelope"></i> contact@precord.com</li>
-                        <li><i class="fas fa-phone"></i> +33 1 23 45 67 89</li>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:papi@precordinternational.com">papi@precordinternational.com</a></li>
+                        <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/33758935554">WhatsApp : +33 7 58 93 55 54</a></li>
                         <li><i class="fas fa-map-marker-alt"></i> Paris, France</li>
                     </ul>
                 </div>
@@ -721,6 +787,7 @@ $upcomingEvents = getUpcomingEvents(3);
     </footer>
     </div><!-- /.home-page__content -->
 
+    <?php include 'includes/chatbot.php'; ?>
     <script src="js/main.js?v=slider3"></script>
 </body>
 </html>

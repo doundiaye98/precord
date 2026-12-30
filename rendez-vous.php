@@ -4,6 +4,12 @@ require_once 'includes/functions.php';
 
 $message = '';
 $messageType = '';
+$handoff = null;
+
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['prepared'], $_SESSION['booking_handoff'])) {
+    $handoff = $_SESSION['booking_handoff'];
+    unset($_SESSION['booking_handoff']);
+}
 
 // Types de services disponibles
 $serviceTypes = [
@@ -70,16 +76,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $eventTime = sanitize($_POST['event_time'] ?? '');
     $location = sanitize($_POST['location'] ?? '');
     $messageText = sanitize($_POST['message'] ?? '');
+    $channel = $_POST['channel'] ?? '';
 
     // Validation
     if (!empty($name) && !empty($email) && !empty($serviceType)) {
         if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
             if (in_array($serviceType, array_keys($serviceTypes))) {
-                if (insertAppointment($name, $email, $phone, $serviceType, $budget, $eventDate, $eventTime, $location, $messageText)) {
-                    $message = 'Votre demande de rendez-vous a été envoyée avec succès! Nous vous contacterons bientôt.';
-                    $messageType = 'success';
-                    // Clear form
-                    $_POST = [];
+                if (!in_array($channel, ['email', 'whatsapp'], true)) {
+                    $message = 'Veuillez choisir un moyen de contact.';
+                    $messageType = 'error';
+                } elseif (insertAppointment($name, $email, $phone, $serviceType, $budget, $eventDate, $eventTime, $location, $messageText)) {
+                    $_SESSION['booking_handoff'] = [
+                        'channel' => $channel,
+                        'url' => buildContactHandoffUrl($channel, 'Demande de service - P Record International', [
+                            'Nom : ' . $name,
+                            'E-mail : ' . $email,
+                            'Téléphone : ' . $phone,
+                            'Service : ' . $serviceTypes[$serviceType],
+                            'Budget : ' . $budget,
+                            'Date : ' . $eventDate,
+                            'Heure : ' . $eventTime,
+                            'Lieu : ' . $location,
+                            '',
+                            'Détails : ' . $messageText,
+                        ]),
+                    ];
+                    header('Location: rendez-vous.php?prepared=1', true, 303);
+                    exit;
                 } else {
                     $message = 'Une erreur est survenue. Veuillez réessayer.';
                     $messageType = 'error';
@@ -289,7 +312,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <div class="service-info">
                     <h3><i class="fas fa-info-circle"></i> Nos Services</h3>
-                    <p>P Record International est une structure spécialisée dans l'audiovisuel, la production musicale, la création digitale et l'événementiel. Nous proposons une gamme complète de services professionnels : <strong>Audiovisuel</strong> (réalisation de clips, tournage, montage, post-production), <strong>Production musicale</strong> (enregistrement studio, mixage, mastering), <strong>Conception de sites internet</strong> (création, design, maintenance), <strong>Design & Création visuelle</strong> (identité visuelle, covers, branding), et <strong>Événementiel</strong> (couverture complète, aftermovies, captation). Remplissez le formulaire ci-dessous et nous vous contacterons rapidement pour confirmer votre rendez-vous.</p>
+                    <p>P Record International est une structure spécialisée dans l'audiovisuel, la production musicale, la création digitale et l'événementiel. Nous proposons une gamme complète de services professionnels : <strong>Audiovisuel</strong> (réalisation de clips, tournage, montage, post-production), <strong>Production musicale</strong> (enregistrement studio, mixage, mastering), <strong>Conception de sites internet</strong> (création, design, maintenance), <strong>Design & Création visuelle</strong> (identité visuelle, covers, branding), et <strong>Événementiel</strong> (couverture complète, aftermovies, captation). Remplissez le formulaire puis terminez l'envoi par e-mail ou WhatsApp. Le rendez-vous devra être confirmé par notre équipe.</p>
                 </div>
 
                 <div class="booking-form">
@@ -297,6 +320,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <div class="alert alert-<?php echo $messageType; ?>">
                             <i class="fas fa-<?php echo $messageType === 'success' ? 'check-circle' : 'exclamation-circle'; ?>"></i>
                             <?php echo htmlspecialchars($message); ?>
+                        </div>
+                    <?php endif; ?>
+
+                    <?php if ($handoff): ?>
+                        <div class="alert alert-success" role="status">
+                            Votre demande est enregistrée. Elle n'est pas encore envoyée : terminez l'envoi dans votre application.
+                            <p><a class="handoff-link" data-contact-handoff href="<?php echo htmlspecialchars($handoff['url'], ENT_QUOTES, 'UTF-8'); ?>">Ouvrir <?php echo $handoff['channel'] === 'email' ? 'mon e-mail' : 'WhatsApp'; ?></a></p>
                         </div>
                     <?php endif; ?>
 
@@ -361,8 +391,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <textarea id="message" name="message" placeholder="Décrivez votre projet, vos besoins spécifiques, le nombre de participants, etc."><?php echo htmlspecialchars($_POST['message'] ?? ''); ?></textarea>
                         </div>
 
+                        <fieldset class="contact-channel">
+                            <legend>Envoyer avec <span class="required">*</span></legend>
+                            <label><input type="radio" name="channel" value="email" required <?php echo ($_POST['channel'] ?? '') === 'email' ? 'checked' : ''; ?>> E-mail</label>
+                            <label><input type="radio" name="channel" value="whatsapp" required <?php echo ($_POST['channel'] ?? '') === 'whatsapp' ? 'checked' : ''; ?>> WhatsApp</label>
+                        </fieldset>
                         <button type="submit" class="btn btn-primary btn-large" style="width: 100%;">
-                            <i class="fas fa-calendar-check"></i> Envoyer la demande de rendez-vous
+                            <i class="fas fa-calendar-check"></i> Préparer la demande
                         </button>
                     </form>
                 </div>
@@ -383,8 +418,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <div class="social-links">
                         <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                         <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.instagram.com/p_record_international_/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@p.record.international" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://wa.me/33758935554" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://youtube.com/@precordinternationaltv?si=5MIJLF6a4N13RNnW" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                         <a href="#" aria-label="Spotify"><i class="fab fa-spotify"></i></a>
                     </div>
                 </div>
@@ -411,8 +448,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="footer-section">
                     <h3 class="footer-title">Contact</h3>
                     <ul class="footer-contact">
-                        <li><i class="fas fa-envelope"></i> contact@precord.com</li>
-                        <li><i class="fas fa-phone"></i> +33 1 23 45 67 89</li>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:papi@precordinternational.com">papi@precordinternational.com</a></li>
+                        <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/33758935554">WhatsApp : +33 7 58 93 55 54</a></li>
                         <li><i class="fas fa-map-marker-alt"></i> Paris, France</li>
                     </ul>
                 </div>
@@ -424,6 +461,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </footer>
 
+    <?php include 'includes/chatbot.php'; ?>
     <script src="js/main.js"></script>
     <script>
         // Validation du formulaire

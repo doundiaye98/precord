@@ -224,6 +224,26 @@ function insertContact($name, $email, $subject, $message) {
     }
 }
 
+function buildContactHandoffUrl($channel, $subject, $lines) {
+    $subject = html_entity_decode($subject, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $lines = array_map(function ($line) {
+        return html_entity_decode($line, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    }, $lines);
+    $body = implode("\n", $lines);
+
+    if ($channel === 'email') {
+        return 'mailto:papi@precordinternational.com?' . http_build_query(
+            ['subject' => $subject, 'body' => $body], '', '&', PHP_QUERY_RFC3986
+        );
+    }
+    if ($channel === 'whatsapp') {
+        return 'https://wa.me/33758935554?' . http_build_query(
+            ['text' => $subject . "\n\n" . $body], '', '&', PHP_QUERY_RFC3986
+        );
+    }
+    throw new InvalidArgumentException('Canal de contact invalide.');
+}
+
 /**
  * Insérer un rendez-vous
  */

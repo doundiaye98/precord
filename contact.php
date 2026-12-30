@@ -4,20 +4,37 @@ require_once 'includes/functions.php';
 
 $message = '';
 $messageType = '';
+$handoff = null;
+
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['prepared'], $_SESSION['contact_handoff'])) {
+    $handoff = $_SESSION['contact_handoff'];
+    unset($_SESSION['contact_handoff']);
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = sanitize($_POST['name'] ?? '');
     $email = sanitize($_POST['email'] ?? '');
     $subject = sanitize($_POST['subject'] ?? '');
     $messageText = sanitize($_POST['message'] ?? '');
+    $channel = $_POST['channel'] ?? '';
 
     if (!empty($name) && !empty($email) && !empty($messageText)) {
         if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            if (insertContact($name, $email, $subject, $messageText)) {
-                $message = 'Votre message a été envoyé avec succès!';
-                $messageType = 'success';
-                // Clear form
-                $_POST = [];
+            if (!in_array($channel, ['email', 'whatsapp'], true)) {
+                $message = 'Veuillez choisir un moyen de contact.';
+                $messageType = 'error';
+            } elseif (insertContact($name, $email, $subject, $messageText)) {
+                $_SESSION['contact_handoff'] = [
+                    'channel' => $channel,
+                    'url' => buildContactHandoffUrl($channel, $subject ?: 'Demande de contact - P Record International', [
+                        'Nom : ' . $name,
+                        'E-mail : ' . $email,
+                        '',
+                        $messageText,
+                    ]),
+                ];
+                header('Location: contact.php?prepared=1', true, 303);
+                exit;
             } else {
                 $message = 'Une erreur est survenue. Veuillez réessayer.';
                 $messageType = 'error';
@@ -83,6 +100,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         .contact-item-content p {
             color: var(--text-secondary);
+        }
+        .contact-item-content a {
+            color: inherit;
+        }
+        .contact-item-content a:hover {
+            color: var(--gold-color);
         }
         .contact-form {
             background: rgba(255, 255, 255, 0.05);
@@ -192,14 +215,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <i class="fas fa-envelope"></i>
                         <div class="contact-item-content">
                             <h3>Email</h3>
-                            <p>contact@precord.com</p>
+                            <p><a href="mailto:papi@precordinternational.com">papi@precordinternational.com</a></p>
                         </div>
                     </div>
                     <div class="contact-item">
-                        <i class="fas fa-phone"></i>
+                        <i class="fab fa-whatsapp"></i>
                         <div class="contact-item-content">
-                            <h3>Téléphone</h3>
-                            <p>+33 1 23 45 67 89</p>
+                            <h3>WhatsApp</h3>
+                            <p><a href="https://wa.me/33758935554">+33 7 58 93 55 54</a></p>
                         </div>
                     </div>
                     <div class="contact-item">
@@ -226,6 +249,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         </div>
                     <?php endif; ?>
 
+                    <?php if ($handoff): ?>
+                        <div class="alert alert-success" role="status">
+                            Votre demande est enregistrée. Elle n'est pas encore envoyée : terminez l'envoi dans votre application.
+                            <p><a class="handoff-link" data-contact-handoff href="<?php echo htmlspecialchars($handoff['url'], ENT_QUOTES, 'UTF-8'); ?>">Ouvrir <?php echo $handoff['channel'] === 'email' ? 'mon e-mail' : 'WhatsApp'; ?></a></p>
+                        </div>
+                    <?php endif; ?>
+
                     <form id="contactForm" method="POST" action="">
                         <div class="form-group">
                             <label for="name">Nom complet *</label>
@@ -243,8 +273,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <label for="message">Message *</label>
                             <textarea id="message" name="message" required><?php echo htmlspecialchars($_POST['message'] ?? ''); ?></textarea>
                         </div>
+                        <fieldset class="contact-channel">
+                            <legend>Envoyer avec *</legend>
+                            <label><input type="radio" name="channel" value="email" required <?php echo ($_POST['channel'] ?? '') === 'email' ? 'checked' : ''; ?>> E-mail</label>
+                            <label><input type="radio" name="channel" value="whatsapp" required <?php echo ($_POST['channel'] ?? '') === 'whatsapp' ? 'checked' : ''; ?>> WhatsApp</label>
+                        </fieldset>
                         <button type="submit" class="btn btn-primary btn-large" style="width: 100%;">
-                            <i class="fas fa-paper-plane"></i> Envoyer le message
+                            <i class="fas fa-paper-plane"></i> Préparer le message
                         </button>
                     </form>
                 </div>
@@ -265,8 +300,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <div class="social-links">
                         <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                         <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.instagram.com/p_record_international_/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@p.record.international" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://wa.me/33758935554" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://youtube.com/@precordinternationaltv?si=5MIJLF6a4N13RNnW" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                         <a href="#" aria-label="Spotify"><i class="fab fa-spotify"></i></a>
                     </div>
                 </div>
@@ -292,8 +329,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="footer-section">
                     <h3 class="footer-title">Contact</h3>
                     <ul class="footer-contact">
-                        <li><i class="fas fa-envelope"></i> contact@precord.com</li>
-                        <li><i class="fas fa-phone"></i> +33 1 23 45 67 89</li>
+                        <li><i class="fas fa-envelope"></i> <a href="mailto:papi@precordinternational.com">papi@precordinternational.com</a></li>
+                        <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/33758935554">WhatsApp : +33 7 58 93 55 54</a></li>
                         <li><i class="fas fa-map-marker-alt"></i> Paris, France</li>
                     </ul>
                 </div>
@@ -305,6 +342,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     </footer>
 
+    <?php include 'includes/chatbot.php'; ?>
     <script src="js/main.js"></script>
 </body>
 </html>

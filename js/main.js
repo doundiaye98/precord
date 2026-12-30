@@ -18,6 +18,11 @@ window.addEventListener('unhandledrejection', function(e) {
 });
 
 document.addEventListener('DOMContentLoaded', function() {
+    const handoff = document.querySelector('[data-contact-handoff]');
+    if (handoff) {
+        window.location.assign(handoff.href);
+    }
+
     // Full-page sticky slideshow (style yombalmarket.com)
     function initHomeSlideshow() {
         const root = document.querySelector('[data-home-slideshow]');

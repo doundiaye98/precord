@@ -11,8 +11,10 @@
                 <div class="social-links">
                     <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                     <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.instagram.com/p_record_international_/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@p.record.international" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://wa.me/33758935554" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://youtube.com/@precordinternationaltv?si=5MIJLF6a4N13RNnW" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                     <a href="#" aria-label="Spotify"><i class="fab fa-spotify"></i></a>
                 </div>
             </div>
@@ -39,8 +41,8 @@
             <div class="footer-section">
                 <h3 class="footer-title">Contact</h3>
                 <ul class="footer-contact">
-                    <li><i class="fas fa-envelope"></i> contact@precord.com</li>
-                    <li><i class="fas fa-phone"></i> +33 1 23 45 67 89</li>
+                    <li><i class="fas fa-envelope"></i> <a href="mailto:papi@precordinternational.com">papi@precordinternational.com</a></li>
+                    <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/33758935554">WhatsApp : +33 7 58 93 55 54</a></li>
                     <li><i class="fas fa-map-marker-alt"></i> Paris, France</li>
                 </ul>
             </div>
@@ -51,4 +53,5 @@
         </div>
     </div>
 </footer>
+<?php include __DIR__ . '/chatbot.php'; ?>
 
