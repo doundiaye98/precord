@@ -101,6 +101,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .contact-item-content p {
             color: var(--text-secondary);
         }
+        .contact-item-content {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
         .contact-item-content a {
             color: inherit;
         }
@@ -165,8 +169,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         @media (max-width: 768px) {
             .contact-container {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
                 gap: 2rem;
+            }
+            .contact-info,
+            .contact-form {
+                padding: 2rem 1.5rem;
             }
         }
     </style>
@@ -337,7 +345,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
             <div class="footer-bottom">
                 <p>&copy; <?php echo date('Y'); ?> P Record International. Tous droits réservés.</p>
-                <p style="margin-top: 0.5rem; font-size: 0.9rem;">Site créé par <a href="#" style="color: var(--gold-color); text-decoration: none; font-weight: 600;">S2NTech</a></p>
             </div>
         </div>
     </footer>

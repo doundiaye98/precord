@@ -1204,7 +1204,8 @@ section {
 }
 
 .footer-logo span {
-    white-space: nowrap;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .footer-description {
@@ -1215,6 +1216,7 @@ section {
 
 .social-links {
     display: flex;
+    flex-wrap: wrap;
     gap: 1rem;
 }
 
@@ -1224,6 +1226,7 @@ section {
     justify-content: center;
     width: 40px;
     height: 40px;
+    flex: 0 0 40px;
     background: rgba(255, 255, 255, 0.1);
     border-radius: 50%;
     color: var(--text-primary);
@@ -1273,6 +1276,8 @@ section {
 
 .footer-contact a {
     color: inherit;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .footer-contact a:hover {
@@ -1723,7 +1728,7 @@ section {
     }
 
     .footer-content {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 

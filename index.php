@@ -781,7 +781,6 @@ $upcomingEvents = getUpcomingEvents(3);
             </div>
             <div class="footer-bottom">
                 <p>&copy; <?php echo date('Y'); ?> P Record International. Tous droits réservés.</p>
-                <p style="margin-top: 0.5rem; font-size: 0.9rem;">Site créé par <a href="#" style="color: var(--gold-color); text-decoration: none; font-weight: 600;">S2NTech</a></p>
             </div>
         </div>
     </footer>
